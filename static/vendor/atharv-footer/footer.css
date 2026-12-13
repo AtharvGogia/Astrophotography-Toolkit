@@ -69,6 +69,11 @@
   border-bottom: 2px solid currentColor;
 }
 
+.ag-footer .ag-footer-signature {
+  container-type: inline-size;
+  min-width: 0;
+}
+
 .ag-footer .ag-footer-maker {
   font-size: 16px;
   font-weight: 600;
@@ -81,8 +86,10 @@
   column-gap: .28em;
   margin-block: 6px 14px;
   font: 900 clamp(40px, 6.7vw, 96px)/.95 var(--ag-footer-display-font);
+  /* Size the name to its column so it never breaks onto two lines. */
+  font-size: clamp(28px, 11.5cqi, 96px);
   font-stretch: 125%;
-  letter-spacing: -.04em;
+  letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
 
@@ -164,5 +171,38 @@
 
   .ag-footer .ag-footer-notes p:last-child {
     padding-block: 8px;
+  }
+
+  /* On phones the logo becomes a large watermark pressed into the
+     footer and running off its right edge. Its colours come from the
+     theme, so it works on light and dark footers. */
+  .ag-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .ag-footer .ag-footer-signature {
+    container-type: normal;
+  }
+
+  .ag-footer .ag-footer-maker strong {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: min(48px, 11vw);
+  }
+
+  .ag-footer .ag-footer-mark {
+    position: absolute;
+    z-index: -1;
+    inset-inline-end: -64px;
+    inset-block-start: clamp(110px, 32vw, 145px);
+    width: clamp(225px, 63vw, 300px);
+    filter: drop-shadow(0 -1px 0 color-mix(in srgb, var(--ag-footer-ink) 12%, var(--ag-footer-background)));
+  }
+
+  .ag-footer .ag-footer-mark::before {
+    background: repeating-linear-gradient(126deg,
+      color-mix(in srgb, var(--ag-footer-ink) 9%, var(--ag-footer-background)) 0 1px,
+      color-mix(in srgb, var(--ag-footer-ink) 6%, var(--ag-footer-background)) 1px 3px);
   }
 }

@@ -640,7 +640,12 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--text-dim); }
 }
 .ag-footer .ag-footer-header { border-bottom: 1px solid var(--rule); }
 .ag-footer .ag-footer-maker { font-size: var(--fs-ui); font-weight: 500; color: var(--text-dim); }
-.ag-footer .ag-footer-maker strong { color: var(--ag-footer-ink); font-size: clamp(38px, 5.6vw, 84px); }
+.ag-footer .ag-footer-maker strong { color: var(--ag-footer-ink); }
+/* The template sizes the name to its column; here it tops out a little smaller. Phones keep
+   the template's own size (below 700px). */
+@media (min-width: 701px) {
+    .ag-footer .ag-footer-maker strong { font-size: clamp(28px, 11.5cqi, 84px); }
+}
 .ag-footer .ag-footer-goodbye { font: 400 italic clamp(1.25rem, 1.8vw, 1.5rem) var(--serif); color: var(--text); }
 .ag-footer .ag-footer-links a { font-weight: 500; transition: color 150ms ease; }
 .ag-footer .ag-footer-links a:hover { color: var(--accent); text-decoration: none; }
