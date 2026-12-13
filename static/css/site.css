@@ -620,17 +620,44 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--text-dim); }
 .object-table td + td { color: var(--text-dim); font-size: var(--fs-ui); }
 
 /* Footer ------------------------------------------------------------------------- */
-.site-footer { margin-top: 5rem; border-top: 1px solid var(--rule); color: var(--text-faint); font-size: var(--fs-meta); }
-.site-footer p { margin: 1.4rem 0 2.4rem; }
-.site-footer a { color: var(--text-dim); }
-/* Profile links: small brand icons in the text colour (red in low-light mode). */
-.site-footer .makers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-.site-footer .maker { display: inline-flex; align-items: center; gap: 2px; }
-.site-footer .profile-link { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; transition: color 150ms ease; }
-.site-footer .profile-link svg { width: 16px; height: 16px; fill: currentColor; }
-.site-footer .profile-link:hover { color: var(--accent); }
-.site-footer .profile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.site-footer .maker > .profile-link:first-of-type { margin-left: 6px; }
+/* Footer: the "Made by" signature (static/vendor/atharv-footer), dressed in the site's night
+   palette. Its colours come from the site's roles, so low light turns it red with the rest. */
+.ag-footer {
+    --ag-footer-background: var(--bg-raise);
+    --ag-footer-ink: var(--text-strong);
+    --ag-footer-muted: var(--text-faint);
+    --ag-footer-hairline: var(--rule-soft);
+    --ag-footer-link-color: var(--text);
+    --ag-footer-focus-color: var(--accent);
+    --ag-footer-body-font: var(--sans);
+    /* Line up with the page's own gutters rather than a centred column. */
+    --ag-footer-padding-inline: max(var(--gutter, clamp(32px, 4vw, 72px)), env(safe-area-inset-left));
+    --ag-footer-padding-top: clamp(40px, 6vw, 72px);
+    --ag-footer-padding-bottom: max(clamp(24px, 4vw, 40px), env(safe-area-inset-bottom));
+    margin-top: 5rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--fs-ui);
+}
+.ag-footer .ag-footer-header { border-bottom: 1px solid var(--rule); }
+.ag-footer .ag-footer-maker { font-size: var(--fs-ui); font-weight: 500; color: var(--text-dim); }
+.ag-footer .ag-footer-maker strong { color: var(--ag-footer-ink); font-size: clamp(38px, 5.6vw, 84px); }
+.ag-footer .ag-footer-goodbye { font: 400 italic clamp(1.25rem, 1.8vw, 1.5rem) var(--serif); color: var(--text); }
+.ag-footer .ag-footer-links a { font-weight: 500; transition: color 150ms ease; }
+.ag-footer .ag-footer-links a:hover { color: var(--accent); text-decoration: none; }
+.ag-footer .ag-footer-notes { grid-template-columns: minmax(14em, 1fr) minmax(0, 2.4fr); gap: 4px 40px; }
+.ag-footer .ag-footer-notes p { padding-block: 0.35rem; font-size: var(--fs-meta); line-height: 1.6; }
+.ag-footer .ag-footer-notes .credits { font-size: var(--fs-eyebrow); max-width: 62em; }
+.ag-footer .ag-footer-notes a { display: inline; min-width: 0; min-height: 0; }
+.ag-footer .ag-footer-notes .credits a { color: var(--text-dim); text-decoration: underline; }
+.ag-footer .ag-footer-notes a:hover, .ag-footer .ag-footer-notes .credits a:hover { color: var(--accent); }
+@media (max-width: 700px) {
+    .ag-footer .ag-footer-notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+    /* Credit links sit inside running text: a taller hit area without moving the lines. */
+    .ag-footer .ag-footer-notes p { line-height: 2.2; }
+    .ag-footer .ag-footer-notes a { padding-block: 8px; }
+}
 
 /* Small screens --------------------------------------------------------------------- */
 @media (max-width: 900px) {
@@ -927,7 +954,6 @@ html { scrollbar-color: var(--rule) var(--bg); }
    answer in view. */
 .wrap { padding-left: max(var(--gutter, clamp(32px, 4vw, 72px)), env(safe-area-inset-left));
         padding-right: max(var(--gutter, clamp(32px, 4vw, 72px)), env(safe-area-inset-right)); }
-.site-footer p { padding-bottom: env(safe-area-inset-bottom); }
 
 @media (pointer: coarse) {
     input[type="text"], input[type="number"], input[type="date"], select { height: 44px; font-size: 16px; }
@@ -936,8 +962,6 @@ html { scrollbar-color: var(--rule) var(--bg); }
     .site-nav a { padding-top: 12px; padding-bottom: 12px; }
     .link-button { padding: 10px 0; margin: -10px 0; }
     .coords summary, .hint-box summary { padding: 11px 0; }
-    .site-footer a { display: inline-block; padding: 12px 2px; }
-    .site-footer .profile-link { width: 44px; height: 44px; }
     .sky-slider { height: 44px; }
     .combo-list li { padding-top: 12px; padding-bottom: 12px; }
     .site-title { display: inline-block; padding: 6px 0; }
@@ -991,10 +1015,10 @@ html { scrollbar-color: var(--rule) var(--bg); }
         background: var(--bg-raise);
         box-shadow: 0 4px 14px rgb(0 0 0 / 0.45);
     }
-    .site-footer p { padding-bottom: calc(env(safe-area-inset-bottom) + 64px); }
+    /* Room under the footer for the floating low-light switch. */
+    .ag-footer { --gutter: 16px; --ag-footer-padding-bottom: calc(env(safe-area-inset-bottom) + 80px); }
 }
 
-.site-footer .credits { margin-top: -1.6rem; max-width: 60em; font-size: var(--fs-eyebrow); line-height: 1.6; }
 
 /* Colour roles -------------------------------------------------------------------------------- */
 .answer-panel {
